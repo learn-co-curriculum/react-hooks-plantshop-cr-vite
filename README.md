@@ -91,3 +91,39 @@ Example Response:
   "price": 15.99
 }
 ```
+
+## project overview
+plantsy is a plant shop web applications built with React. it allows users to browse available plants,
+add new plants, search for new plants by name, and manage plant stck availability.
+
+## features
+-View all available plants.
+-Add new plants through the submission form.
+-Mark plants as out of stock.
+-Search for plants by name.
+
+## technologies used 
+-React
+-Javascript
+-HTML
+-CSS
+-Vite
+-JSON server (Backend API)
+
+## running the application
+1. Install dependencies using `npm install`.
+2. Start the backend using `npm run server`.
+3. Open a second terminal.
+4. Start the frontend using `npm run dev`.
+5. Open the local URL provided by Vite in your browser.
+
+## API Endpoints
+The application uses JSON server to manage data.
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/plants` | Retrieve all plants |
+| POST | `/plants | Add a new plant |
+
+## Application screenshot 
+![Plantsy application showing the plant collection and stock availability](./screenshots/plantsy-app.png)
