@@ -1,6 +1,7 @@
 import React from "react";
-
-function Search() {
+// Receive the search term and update function from the parent component
+function Search({ searchTerm, setSearchTerm }) {
+  // Render a controlled search input that updates as the user types
   return (
     <div className="searchbar">
       <label htmlFor="search">Search Plants:</label>
@@ -8,7 +9,8 @@ function Search() {
         type="text"
         id="search"
         placeholder="Type a name to search..."
-        onChange={(e) => console.log("Searching...")}
+        value={searchTerm}
+        onChange={(e) => setSearchTerm(e.target.value)}
       />
     </div>
   );
