@@ -21,5 +21,8 @@ describe('4th Deliverable', () => {
       const filteredPlants = queryAllByTestId('plant-item');
       expect(filteredPlants).toHaveLength(3);
     });
+
+    fireEvent.change(searchInput, { target: { value: '' } });
+    expect(queryAllByTestId('plant-item')).toHaveLength(global.basePlants.length);
   });
 })

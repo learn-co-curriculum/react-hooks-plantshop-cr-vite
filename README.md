@@ -1,93 +1,42 @@
-# Phase 2 Code Challenge: Plantsy
+# Plantsy
 
-## Demo
+Plantsy is a React inventory page for a plant shop. It loads the catalog from JSON Server when the page opens and saves new plants submitted through the form.
 
-Use this gif as an example of how the app should work.
+## Screenshot
 
-![Demo GIF](./demo.gif)
+![Plantsy catalog with the Aloe marked out of stock](./plantsy-screenshot.png)
 
-## Instructions
+## Run locally
 
-Welcome to Plantsy! You've been tasked with building out some features for the
-admin side of a plant store. The designers have put together the components and
-CSS. Now it's up to you to bring the features to life by adding stateful logic
-as well as persisting data to the backend via our API.
+1. Install dependencies with `npm ci`.
+2. Run `npm run server` to start the API at `http://localhost:6001/plants`.
+3. In a second terminal, run `npm run dev` and open the URL printed by Vite (usually `http://localhost:5173`).
 
-Your job will be to make our app work according to the user stories you will
-find the [Deliverables](#Deliverables) section.
+On Windows, use `npm.cmd` if PowerShell blocks `npm.ps1`.
 
-## Setup
+## Use the app
 
-1. Run `npm install` in your terminal.
-2. Run `npm run server`. This will run your backend on port `6001`.
-3. In a new terminal, run `npm run dev`.
+- Fill in the plant name, image URL, and price, then select **Add Plant**. The saved plant appears in the catalog and remains after a reload.
+- Select **In Stock** on a plant card to mark it **Out of Stock** for the current page session. The status survives searching and resets on reload.
+- Type part of a plant name to filter the catalog, regardless of case. Clear the search field to show all plants again.
 
-Make sure to open [http://localhost:6001/plants](http://localhost:6001/plants)
-in the browser to verify that your backend is working before you proceed!
+## Component design
 
-## Endpoints
+| Component | State and props |
+| --- | --- |
+| `PlantPage` | Owns the catalog, search query, and sold-out IDs. Loads the catalog with `useEffect` and derives the visible list. |
+| `NewPlantForm` | Owns save and error feedback. Posts the form values and passes the saved record back through `onAddPlant`. |
+| `Search` | Receives the current query and reports input through `onQueryChange`. |
+| `PlantList` | Receives the visible plants, sold-out IDs, and stock callback. Renders a card for each plant. |
+| `PlantCard` | Receives a plant and its stock status, and reports clicks through `onMarkSoldOut`. |
 
-The base URL for your backend is: `http://localhost:6001`
+## API
 
-## Deliverables
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| GET | `/plants` | Read the catalog from `db.json`. |
+| POST | `/plants` | Save a JSON object containing a string `name`, a string `image`, and a numeric `price`. The response includes the generated ID. |
 
-As a user:
+## Tests
 
-1. When the app starts, I can see all plants.
-2. I can add a new plant to the page by submitting the form.
-3. I can mark a plant as "sold out".
-4. I can search for plants by their name and see a filtered list of plants.
-
-### Endpoints for Core Deliverables
-
-#### GET /plants
-
-Example Response:
-
-```json
-[
-  {
-    "id": 1,
-    "name": "Aloe",
-    "image": "./images/aloe.jpg",
-    "price": 15.99
-  },
-  {
-    "id": 2,
-    "name": "ZZ Plant",
-    "image": "./images/zz-plant.jpg",
-    "price": 25.98
-  }
-]
-```
-
-#### POST `/plants`
-
-Required Headers:
-
-```js
-{
-  "Content-Type": "application/json"
-}
-```
-
-Request Object:
-
-```json
-{
-  "name": "string",
-  "image": "string",
-  "price": number
-}
-```
-
-Example Response:
-
-```json
-{
-  "id": 1,
-  "name": "Aloe",
-  "image": "./images/aloe.jpg",
-  "price": 15.99
-}
-```
+Run `npm run test -- --run` for a single Vitest run.
