@@ -10,7 +10,7 @@ function NewPlantForm({ onAddPlant }) {
     const newPlant = {
       name: formData.get("name"),
       image: formData.get("image"),
-      price: parseFloat(formData.get("price")),
+      price: formData.get("price"),
     };
 
     fetch("http://localhost:6001/plants", {
